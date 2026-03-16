@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Mozart Dice Game - Akka Actors Architecture</title>
+  <desc id="desc">Diagram showing actor interactions between Concert, ConductorActor, ProviderActor, DataBaseActor and PlayerActor.</desc>
+
+  <defs>
+    <style>
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .subtitle { font: 400 16px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box-title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .box-text { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .label { font: 600 13px 'Consolas', 'Courier New', monospace; fill: #0f172a; }
+      .small { font: 400 12px 'Consolas', 'Courier New', monospace; fill: #334155; }
+    </style>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155" />
+    </marker>
+
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="760" fill="url(#bg)"/>
+
+  <text x="600" y="52" text-anchor="middle" class="title">PPC Scala TME9 - Mozart Dice Game</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">Akka actor pipeline from dice roll to MIDI playback</text>
+
+  <g>
+    <rect x="70" y="130" rx="16" ry="16" width="220" height="120" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+    <text x="180" y="165" text-anchor="middle" class="box-title">Concert (Main)</text>
+    <text x="180" y="190" text-anchor="middle" class="box-text">Creates ActorSystem</text>
+    <text x="180" y="212" text-anchor="middle" class="small">database, provider,</text>
+    <text x="180" y="230" text-anchor="middle" class="small">player, conductor</text>
+  </g>
+
+  <g>
+    <rect x="360" y="110" rx="16" ry="16" width="260" height="160" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+    <text x="490" y="145" text-anchor="middle" class="box-title">ConductorActor</text>
+    <text x="490" y="170" text-anchor="middle" class="box-text">rollDice(): 2..12</text>
+    <text x="490" y="192" text-anchor="middle" class="box-text">schedules next turn</text>
+    <text x="490" y="214" text-anchor="middle" class="small">every ~1800 ms</text>
+    <text x="490" y="236" text-anchor="middle" class="small">for continuous game loop</text>
+  </g>
+
+  <g>
+    <rect x="700" y="110" rx="16" ry="16" width="270" height="160" fill="#fee2e2" stroke="#f87171" stroke-width="2"/>
+    <text x="835" y="145" text-anchor="middle" class="box-title">ProviderActor</text>
+    <text x="835" y="170" text-anchor="middle" class="box-text">table1 / table2</text>
+    <text x="835" y="192" text-anchor="middle" class="box-text">selects measure number</text>
+    <text x="835" y="214" text-anchor="middle" class="small">state: part + column</text>
+    <text x="835" y="236" text-anchor="middle" class="small">cycles 2 parts x 8 columns</text>
+  </g>
+
+  <g>
+    <rect x="700" y="340" rx="16" ry="16" width="270" height="150" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>
+    <text x="835" y="375" text-anchor="middle" class="box-title">DataBaseActor</text>
+    <text x="835" y="400" text-anchor="middle" class="box-text">musical data store</text>
+    <text x="835" y="422" text-anchor="middle" class="small">measures1 ::: measures2</text>
+    <text x="835" y="444" text-anchor="middle" class="small">returns Measure on demand</text>
+  </g>
+
+  <g>
+    <rect x="360" y="340" rx="16" ry="16" width="260" height="150" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+    <text x="490" y="375" text-anchor="middle" class="box-title">PlayerActor</text>
+    <text x="490" y="400" text-anchor="middle" class="box-text">Measure -> MidiNote</text>
+    <text x="490" y="422" text-anchor="middle" class="small">scheduler note_on/off</text>
+    <text x="490" y="444" text-anchor="middle" class="small">MIDI device: Gervill</text>
+  </g>
+
+  <line x1="290" y1="190" x2="360" y2="190" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="325" y="175" text-anchor="middle" class="label">StartGame</text>
+
+  <line x1="620" y1="170" x2="700" y2="170" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="660" y="155" text-anchor="middle" class="label">GetMeasure(diceSum)</text>
+
+  <line x1="835" y1="270" x2="835" y2="340" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="850" y="312" class="label">GetMeasure(index)</text>
+
+  <line x1="770" y1="340" x2="770" y2="270" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="785" y="300" class="label">Measure</text>
+
+  <line x1="700" y1="250" x2="620" y2="340" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="640" y="300" class="label">Measure</text>
+
+  <line x1="490" y1="270" x2="490" y2="340" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="506" y="312" class="label">Measure</text>
+
+  <path d="M 360 250 C 280 300, 280 370, 360 420" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+  <text x="230" y="340" class="label">scheduleOnce(1800ms)</text>
+
+  <rect x="70" y="550" rx="12" ry="12" width="1060" height="145" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="100" y="582" class="box-title">Runtime flow summary</text>
+  <text x="100" y="608" class="box-text">1) Conductor rolls two dice and asks Provider for a measure.</text>
+  <text x="100" y="630" class="box-text">2) Provider maps dice+position to a measure id and asks DataBaseActor.</text>
+  <text x="100" y="652" class="box-text">3) DataBaseActor returns Measure; Provider forwards it to Conductor; Conductor sends it to Player.</text>
+  <text x="100" y="674" class="box-text">4) Player schedules MIDI notes and the loop restarts for the next turn.</text>
+</svg>

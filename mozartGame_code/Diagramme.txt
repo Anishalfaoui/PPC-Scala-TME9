@@ -1,0 +1,25 @@
+Concert (App)
+    │
+    └─ StartGame() ──────────────────────────────────────────────────────┐
+                                                                         ▼
+                                                              ┌──────────────────┐
+                                                              │    Conductor     │
+                                                              │  (rolls 2 dice)  │
+                                                              └────────┬─────────┘
+                                             GetMeasure(diceSum)       │      ▲
+                                                  ┌────────────────────┘      │
+                                                  ▼                           │ Measure
+                                        ┌──────────────────┐                  │
+                                        │     Provider     │                  │
+                                        │ (tracks position)│                  │
+                                        └────────┬─────────┘                  │
+                                GetMeasure(idx)  │       ▲ Measure            │
+                                     ┌───────────┘       │                    │
+                                     ▼                    │                   │
+                               ┌──────────┐               │           ┌────────────────┐
+                               │ DataBase │───────────────┘           │     Player     │
+                               │  Actor   │                           │  (plays MIDI)  │
+                               └──────────┘                           └────────────────┘
+                                                                             ▲
+                                                         Measure ────────────┘
+                              (Conductor forwards to Player, then waits 1800ms → StartGame again)
